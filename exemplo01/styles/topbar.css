@@ -1,7 +1,17 @@
 
 .topbar {
-    background: #333;
+    background: var(--primary-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 10px 20px;
+}
+
+.topbar h1 {
+    color: var(--text-color);
+}
+
+.topbar nav a {
+    padding: 10px;
+    background: var(--secondary-color);
 }
