@@ -1,5 +1,7 @@
+
 function includeHTML() {
   const elements = document.querySelectorAll('[include-html]');
+  if (elements.length === 0) return;
   elements.forEach(el => {
     const file = el.getAttribute('include-html');
     fetch(file)
@@ -8,8 +10,9 @@ function includeHTML() {
         return response.text();
       })
       .then(data => {
-        el.innerHTML = data;
-        el.removeAttribute('include-html');
+        const fragment = document.createRange().createContextualFragment(data);
+        el.parentNode.insertBefore(fragment, el);
+        el.parentNode.removeChild(el);
         includeHTML();
       })
       .catch(err => {
